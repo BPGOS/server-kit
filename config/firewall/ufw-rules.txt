@@ -1,0 +1,5 @@
+# ufw rules for the server. Defaults: deny incoming, allow outgoing, deny routed.
+# Before enabling ufw on a fresh server, allow SSH first (ufw allow OpenSSH),
+# then remove that rule once you can reach the server over Tailscale.
+ufw allow in on tailscale0
+ufw allow 41641/udp

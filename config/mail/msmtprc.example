@@ -1,0 +1,16 @@
+# Example /etc/msmtprc (root:root 600) for outgoing server mail (reports, alerts).
+# The password is not stored here: "passwordeval" runs a command that prints it.
+defaults
+auth on
+tls on
+tls_trust_file /etc/ssl/certs/ca-certificates.crt
+logfile /var/log/msmtp.log
+
+account <account name>
+host smtp.gmail.com
+port 587
+from <sender address>
+user <Google account address>
+passwordeval "<command that prints the Google app password>"
+
+account default : <account name>
